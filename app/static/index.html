@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="brand">Invoice Desk</div>
+  <nav aria-label="Views">
+    <a href="#live" id="tab-live" class="tab">Run an invoice</a>
+    <a href="#dashboard" id="tab-dashboard" class="tab">Dashboard</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+  <section id="view-live" hidden>
+    <div class="lead">
+      <div class="lead-l">
+        <h1>Every invoice checked before it is paid.</h1>
+        <p class="sub">Drop in a vendor PDF. It is read by two independent readers, checked eight ways, and decided, with
+          every step shown as it happens.</p>
+        <div id="drop" class="drop" tabindex="0" role="button" aria-label="Upload an invoice PDF. Press Enter to choose a file, or drop a file here.">
+          <strong>Drop an invoice PDF here</strong><span>or press Enter to choose a file · PDF up to 15 MB</span>
+          <input id="file" type="file" accept="application/pdf" hidden>
+        </div>
+        <div class="pipe"><label for="pipe">Pipeline</label> <select id="pipe"></select></div>
+      </div>
+      <ol class="route" aria-label="The eight checks every invoice goes through">
+        <li><b>Read the PDF</b><span>Text layer, or OCR for scans and photos</span></li>
+        <li><b>Pull out the fields</b><span>Rules and an AI read separately; each value quoted from the page</span></li>
+        <li><b>Reading confidence</b><span>Only fields both readers agree on pass</span></li>
+        <li><b>Verify the vendor</b><span>Approved list, tax ID, bank account on file</span></li>
+        <li><b>Maths and tax</b><span>Lines, subtotal, GST and total add up</span></li>
+        <li><b>Duplicates</b><span>Same invoice re-sent, or same work billed twice</span></li>
+        <li><b>Purchase order</b><span>Matched, within tolerance, budget not overspent</span></li>
+        <li><b>Decide</b><span>Approve, hold or block, with the reason and who acts</span></li>
+      </ol>
+    </div>
+    <section class="tests" aria-labelledby="tests-h">
+      <h2 id="tests-h">Test invoices <small>Click one to run it. Each shows the outcome it should get.</small></h2>
+      <div id="samples" aria-live="polite">Loading test invoices…</div>
+    </section>
+    <p id="runmsg" class="msg" role="alert" hidden></p>
+    <div id="run" class="run" hidden>
+      <aside class="pages"><h2>The document</h2><div id="pages"></div></aside>
+      <div id="docs"></div>
+    </div>
+    <div id="sr" class="sr-only" aria-live="polite"></div>
+  </section>
+
+  <section id="view-dashboard" hidden>
+    <div class="dash-head"><h1>Dashboard</h1>
+      <div class="dash-act"><span id="audit" class="pill"></span>
+      <button id="reset" class="btn ghost">Reset demo data</button></div></div>
+    <div id="kpis" class="kpis"></div>
+    <div class="grid2">
+      <section class="panel"><h2>Waiting for a person <small id="qcount"></small></h2><div id="queue"></div></section>
+      <section class="panel"><h2>Purchase orders</h2><div class="scroll"><table id="potable"></table></div></section>
+    </div>
+    <section class="panel"><h2>All invoices</h2>
+      <div class="filters">
+        <label>Outcome <select id="f-dec"><option value="">All</option></select></label>
+        <label>Vendor <select id="f-ven"><option value="">All</option></select></label>
+        <label>Search <input id="f-q" type="search" placeholder="Invoice no., PO, words…"></label>
+      </div>
+      <div class="scroll"><table id="hist"></table></div>
+    </section>
+  </section>
+</main>
+<footer class="foot">Invoice Desk · the AI reads, rules decide · every decision is written to a tamper-evident audit log</footer>
+<dialog id="detail" aria-label="Invoice details"><button class="btn ghost close" id="dclose">Close</button><div id="dbody"></div></dialog>
+<script src="samples.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

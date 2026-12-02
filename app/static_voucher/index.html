@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP Checkpoint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="voucher.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="brand"><span class="seal" aria-hidden="true"><i></i></span>AP Checkpoint</div>
+  <nav aria-label="Views">
+    <a href="#live" id="tab-live" class="tab">Verify an invoice</a>
+    <a href="#dashboard" id="tab-dashboard" class="tab">Control room</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+  <section id="view-live" hidden>
+    <div class="desk">
+      <div class="intake">
+        <h1>Nothing is paid until it clears all eight boxes.</h1>
+        <p class="sub">Attach a vendor invoice. A rules engine and an AI read it separately and must agree; then each box
+          on the voucher is checked by fixed rules, and the voucher is stamped with a decision you can defend.</p>
+        <div id="drop" class="drop" tabindex="0" role="button" aria-label="Attach an invoice PDF. Press Enter to choose a file, or drop a file here.">
+          <strong>Attach invoice PDF</strong><span>Drop it here or press Enter to choose a file, up to 15 MB</span>
+          <input id="file" type="file" accept="application/pdf" hidden>
+        </div>
+        <div class="pipe"><label for="pipe">Pipeline</label> <select id="pipe"></select></div>
+      </div>
+      <figure class="voucher" aria-label="The payment voucher every invoice must clear">
+        <figcaption><b>Payment voucher</b><span class="vno">No. ______</span></figcaption>
+        <div class="vfields"><span>Vendor <i></i></span><span>Invoice no. <i></i></span><span>Amount <i></i></span></div>
+        <ol class="boxes">
+          <li><b>Document received</b><span>Text layer, or OCR for scans and photos</span></li>
+          <li><b>Values typed in</b><span>Rules and AI read the same values from the page</span></li>
+          <li><b>Both readers agree</b><span>Anything they read differently goes to a person</span></li>
+          <li><b>Vendor on file</b><span>Approved list, tax ID, bank account on file</span></li>
+          <li><b>Sums and GST</b><span>Lines, subtotal, GST and total add up</span></li>
+          <li><b>Not paid before</b><span>Not already paid, not billed twice</span></li>
+          <li><b>Within the order</b><span>Matched, within tolerance and budget</span></li>
+          <li><b>Voucher signed</b><span>Approve, hold or block, and who acts</span></li>
+        </ol>
+      </figure>
+    </div>
+    <details class="register" open>
+      <summary><span>Bill register</span><small>29 prepared bills. Open one to put it through the voucher; the last column says how it should end.</small></summary>
+      <div id="samples" aria-live="polite">Loading the register…</div>
+    </details>
+    <p id="runmsg" class="msg" role="alert" hidden></p>
+    <div id="run" class="run" hidden>
+      <aside class="pages"><h2>The document</h2><div id="pages"></div></aside>
+      <div id="docs"></div>
+    </div>
+    <div id="sr" class="sr-only" aria-live="polite"></div>
+  </section>
+
+  <section id="view-dashboard" hidden>
+    <div class="dash-head"><h1>Control room</h1>
+      <div class="dash-act"><span id="audit" class="pill"></span>
+      <button id="reset" class="btn ghost">Reset demo data</button></div></div>
+    <div id="kpis" class="kpis"></div>
+    <div class="grid2">
+      <section class="panel"><h2>On hold <small id="qcount"></small></h2><div id="queue"></div></section>
+      <section class="panel"><h2>Order balances</h2><div class="scroll"><table id="potable"></table></div></section>
+    </div>
+    <section class="panel"><h2>Voucher book</h2>
+      <div class="filters">
+        <label>Outcome <select id="f-dec"><option value="">All</option></select></label>
+        <label>Vendor <select id="f-ven"><option value="">All</option></select></label>
+        <label>Search <input id="f-q" type="search" placeholder="Invoice no., PO, words…"></label>
+      </div>
+      <div class="scroll"><table id="hist"></table></div>
+    </section>
+  </section>
+</main>
+<footer class="foot">AP Checkpoint. The AI reads; fixed rules decide; every decision is kept in a tamper-evident audit log.</footer>
+<dialog id="detail" aria-label="Invoice details"><button class="btn ghost close" id="dclose">Close</button><div id="dbody"></div></dialog>
+<script>window.SAMPLE_STYLE = "table";</script>
+<script src="/shared/samples.js"></script>
+<script src="copy.js"></script>
+<script src="/shared/app.js"></script>
+<script src="voucher.js"></script>
+</body>
+</html>

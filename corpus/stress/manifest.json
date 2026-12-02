@@ -1,0 +1,743 @@
+[
+ {
+  "file": "A02_mixed_native_scanned.pdf",
+  "scenario": "Page 1 native, page 2 (lines + totals) scanned",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "POM-7001",
+    "total": "89680.00",
+    "po": "PO-2026-1101",
+    "reasons": []
+   }
+  ],
+  "cat": "A",
+  "edge": "A"
+ },
+ {
+  "file": "A03_blurry_scan.pdf",
+  "scenario": "Low-resolution noisy scan (100 dpi, heavy noise)",
+  "expect": [
+   {
+    "decision": [
+     "APPROVED",
+     "NEEDS_REVIEW"
+    ],
+    "invoice_number": "POM-7002",
+    "total": "21240.00",
+    "po": "PO-2026-1106",
+    "reasons": []
+   }
+  ],
+  "cat": "A",
+  "edge": "A"
+ },
+ {
+  "file": "A04_rotated_scan.pdf",
+  "scenario": "Scanned page rotated 90 degrees",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "POM-7003",
+    "total": "53100.00",
+    "po": "PO-2026-1105",
+    "reasons": []
+   }
+  ],
+  "cat": "A",
+  "edge": "A"
+ },
+ {
+  "file": "A05_password.pdf",
+  "scenario": "Password-protected PDF",
+  "expect": [
+   {
+    "decision": "PROCESSING_FAILED",
+    "invoice_number": null,
+    "total": null,
+    "po": null,
+    "reasons": []
+   }
+  ],
+  "cat": "A",
+  "edge": "A"
+ },
+ {
+  "file": "A09_invoice_plus_challan.pdf",
+  "scenario": "Invoice followed by a delivery challan page (supporting document, not an invoice)",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "HLI-3001",
+    "total": "141600.00",
+    "po": "PO-2026-1201",
+    "reasons": []
+   }
+  ],
+  "cat": "A",
+  "edge": "A"
+ },
+ {
+  "file": "A11_vendor_statement.pdf",
+  "scenario": "Vendor statement of account sent instead of an invoice",
+  "expect": [
+   {
+    "decision": "BLOCKED",
+    "invoice_number": "SOA-NOV-26",
+    "total": "59000.00",
+    "po": "PO-2026-1301",
+    "reasons": [
+     "NOT_PAYABLE_DOCUMENT"
+    ]
+   }
+  ],
+  "cat": "A",
+  "edge": "A"
+ },
+ {
+  "file": "B02_missing_date.pdf",
+  "scenario": "No invoice date printed",
+  "expect": [
+   {
+    "decision": "AWAITING_INFO",
+    "invoice_number": "ORL-5501",
+    "total": "11800.00",
+    "po": "PO-2026-1305",
+    "reasons": [
+     "MISSING_INVOICE_DATE"
+    ]
+   }
+  ],
+  "cat": "B",
+  "edge": "B"
+ },
+ {
+  "file": "B03_missing_total.pdf",
+  "scenario": "No total printed (subtotal and tax only)",
+  "expect": [
+   {
+    "decision": "AWAITING_INFO",
+    "invoice_number": "ORL-5502",
+    "total": null,
+    "po": "PO-2026-1306",
+    "reasons": [
+     "MISSING_TOTAL"
+    ]
+   }
+  ],
+  "cat": "B",
+  "edge": "B"
+ },
+ {
+  "file": "B04_many_dates_refs.pdf",
+  "scenario": "Quotation no., PO date, delivery date and DO no. printed before the invoice no./date",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "HLI-3002",
+    "total": "100300.00",
+    "po": "PO-2026-1202",
+    "reasons": []
+   }
+  ],
+  "cat": "B",
+  "edge": "B"
+ },
+ {
+  "file": "B06_po_letter_o.pdf",
+  "scenario": "PO reference typed with letter O instead of zero (PO-2O26-11O3)",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "POM-7005",
+    "total": "4720.00",
+    "po": "PO-2026-1103",
+    "reasons": []
+   }
+  ],
+  "cat": "B",
+  "edge": "B"
+ },
+ {
+  "file": "B09_billto_first.pdf",
+  "scenario": "Buyer block printed above the seller name",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "HLI-3003",
+    "total": "35400.00",
+    "po": "PO-2026-1203",
+    "reasons": []
+   }
+  ],
+  "cat": "B",
+  "edge": "B"
+ },
+ {
+  "file": "B11_scanned_no_number.pdf",
+  "scenario": "Scanned invoice with no invoice number (must not be invented)",
+  "expect": [
+   {
+    "decision": "AWAITING_INFO",
+    "invoice_number": null,
+    "total": "14160.00",
+    "po": "PO-2026-1308",
+    "reasons": [
+     "MISSING_INVOICE_NUMBER"
+    ]
+   }
+  ],
+  "cat": "B",
+  "edge": "B"
+ },
+ {
+  "file": "C02_eu_format.pdf",
+  "scenario": "German vendor, EUR, amounts as 1.250,50",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "BM-2026-117",
+    "total": "2501.00",
+    "po": "PO-2026-1401",
+    "reasons": []
+   }
+  ],
+  "cat": "C",
+  "edge": "C"
+ },
+ {
+  "file": "C03_us_date.pdf",
+  "scenario": "US vendor, date 05/06/2026 means 6 May (MDY), USD",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "SS-88012",
+    "total": "1000.00",
+    "po": "PO-2026-1501",
+    "reasons": []
+   }
+  ],
+  "cat": "C",
+  "edge": "C"
+ },
+ {
+  "file": "C06_private_limited.pdf",
+  "scenario": "Vendor name printed as 'Private Limited' instead of 'Pvt Ltd'",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "POM-7006",
+    "total": "42480.00",
+    "po": "PO-2026-1104",
+    "reasons": []
+   }
+  ],
+  "cat": "C",
+  "edge": "C"
+ },
+ {
+  "file": "C08_uom_pieces.pdf",
+  "scenario": "PO in boxes of 10 reams; invoice in reams (100 x 250 = 10 boxes x 2,500)",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "POM-7007",
+    "total": "29500.00",
+    "po": "PO-2026-1102",
+    "reasons": []
+   }
+  ],
+  "cat": "C",
+  "edge": "C"
+ },
+ {
+  "file": "C09_credit_note.pdf",
+  "scenario": "Credit note referencing an earlier invoice",
+  "expect": [
+   {
+    "decision": "NEEDS_REVIEW",
+    "invoice_number": "CN-2026-014",
+    "total": "3540.00",
+    "po": "PO-2026-1304",
+    "reasons": [
+     "CREDIT_NOTE"
+    ]
+   }
+  ],
+  "cat": "C",
+  "edge": "C"
+ },
+ {
+  "file": "D03_lookalike_vendor.pdf",
+  "scenario": "'Pinnacle Office Mart Solutions' with a different GSTIN (look-alike of an approved vendor)",
+  "expect": [
+   {
+    "decision": "BLOCKED",
+    "invoice_number": "PMS-001",
+    "total": "56640.00",
+    "po": "PO-2026-1101",
+    "reasons": []
+   }
+  ],
+  "cat": "D",
+  "edge": "D"
+ },
+ {
+  "file": "D07_third_party_bank.pdf",
+  "scenario": "Payment requested to a bank account that belongs to another vendor",
+  "expect": [
+   {
+    "decision": "BLOCKED",
+    "invoice_number": "HLI-3004",
+    "total": "88500.00",
+    "po": "PO-2026-1206",
+    "reasons": [
+     "BANK_ACCOUNT_MISMATCH"
+    ]
+   }
+  ],
+  "cat": "D",
+  "edge": "D"
+ },
+ {
+  "file": "D10_wrong_buyer_entity.pdf",
+  "scenario": "Invoice billed to a different legal entity (Zamp Technologies Inc)",
+  "expect": [
+   {
+    "decision": "NEEDS_REVIEW",
+    "invoice_number": "HLI-3005",
+    "total": "23600.00",
+    "po": "PO-2026-1207",
+    "reasons": [
+     "WRONG_BUYER_ENTITY"
+    ]
+   }
+  ],
+  "cat": "D",
+  "edge": "D"
+ },
+ {
+  "file": "E10_resubmission.pdf",
+  "scenario": "Resubmission of EVG-0042 that was BLOCKED earlier, now corrected",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "EVG-0042",
+    "total": "11800.00",
+    "po": "PO-2026-1801",
+    "reasons": []
+   }
+  ],
+  "cat": "E",
+  "edge": "E"
+ },
+ {
+  "file": "E14_yearly_number_restart.pdf",
+  "scenario": "EVG-001 again, but a new financial year (the 2025 EVG-001 was a different bill)",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "EVG-001",
+    "total": "70800.00",
+    "po": "PO-2026-1802",
+    "reasons": []
+   }
+  ],
+  "cat": "E",
+  "edge": "E"
+ },
+ {
+  "file": "E43_scanned_dup_reformatted.pdf",
+  "scenario": "Scanned re-upload of approved EVG/2026/0118 printed as EVG-2026-118",
+  "expect": [
+   {
+    "decision": "DUPLICATE",
+    "invoice_number": "EVG-2026-118",
+    "total": "17700.00",
+    "po": "PO-2026-1803",
+    "reasons": [
+     "DUPLICATE_CONFIRMED"
+    ]
+   }
+  ],
+  "cat": "E",
+  "edge": "E"
+ },
+ {
+  "file": "F02_po_typo.pdf",
+  "scenario": "PO number with a typo that matches no PO (PO-2026-1890)",
+  "expect": [
+   {
+    "decision": "NEEDS_REVIEW",
+    "invoice_number": "EVG-0101",
+    "total": "59000.00",
+    "po": null,
+    "reasons": [
+     "PO_NOT_FOUND"
+    ]
+   }
+  ],
+  "cat": "F",
+  "edge": "F"
+ },
+ {
+  "file": "F05_two_pos.pdf",
+  "scenario": "One invoice covering two POs (appliance on PO-1806, support on PO-1807)",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "EVG-0102",
+    "total": "106200.00",
+    "po": "PO-2026-1806+PO-2026-1807",
+    "reasons": []
+   }
+  ],
+  "cat": "F",
+  "edge": "F"
+ },
+ {
+  "file": "F07_wrong_po_same_vendor.pdf",
+  "scenario": "Correct vendor, but the referenced PO is for a different product",
+  "expect": [
+   {
+    "decision": "NEEDS_REVIEW",
+    "invoice_number": "EVG-0103",
+    "total": "35400.00",
+    "po": "PO-2026-1808",
+    "reasons": []
+   }
+  ],
+  "cat": "F",
+  "edge": "F"
+ },
+ {
+  "file": "F08_cancelled_po.pdf",
+  "scenario": "Invoice against a cancelled PO",
+  "expect": [
+   {
+    "decision": "BLOCKED",
+    "invoice_number": "HLI-3006",
+    "total": "283200.00",
+    "po": "PO-2026-1204",
+    "reasons": [
+     "PO_CLOSED"
+    ]
+   }
+  ],
+  "cat": "F",
+  "edge": "F"
+ },
+ {
+  "file": "F11_invoice_before_po.pdf",
+  "scenario": "Invoice dated 20 Nov, PO raised 25 Nov (retrospective PO)",
+  "expect": [
+   {
+    "decision": "NEEDS_REVIEW",
+    "invoice_number": "HLI-3007",
+    "total": "35400.00",
+    "po": "PO-2026-1205",
+    "reasons": [
+     "RETROSPECTIVE_PO"
+    ]
+   }
+  ],
+  "cat": "F",
+  "edge": "F"
+ },
+ {
+  "file": "F44_no_po_two_equal_candidates.pdf",
+  "scenario": "No PO number, partial amount, two identical open POs",
+  "expect": [
+   {
+    "decision": "NEEDS_REVIEW",
+    "invoice_number": "EVG-0104",
+    "total": "29500.00",
+    "po": null,
+    "reasons": [
+     "PO_AMBIGUOUS"
+    ]
+   }
+  ],
+  "cat": "F",
+  "edge": "F"
+ },
+ {
+  "file": "G01_same_total_other_product.pdf",
+  "scenario": "Total equals PO, but wireless access points instead of switches",
+  "expect": [
+   {
+    "decision": "NEEDS_REVIEW",
+    "invoice_number": "CC-4401",
+    "total": "118000.00",
+    "po": "PO-2026-1602",
+    "reasons": []
+   }
+  ],
+  "cat": "G",
+  "edge": "G"
+ },
+ {
+  "file": "G04_extra_line.pdf",
+  "scenario": "Unauthorised extra line (installation charges) not on the PO",
+  "expect": [
+   {
+    "decision": "NEEDS_REVIEW",
+    "invoice_number": "CC-4402",
+    "total": "14160.00",
+    "po": "PO-2026-1604",
+    "reasons": []
+   }
+  ],
+  "cat": "G",
+  "edge": "G"
+ },
+ {
+  "file": "G09_repeated_lines.pdf",
+  "scenario": "Same product on two lines (5 + 5 cables) for a PO line of 10",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "CC-4403",
+    "total": "118000.00",
+    "po": "PO-2026-1601",
+    "reasons": []
+   }
+  ],
+  "cat": "G",
+  "edge": "G"
+ },
+ {
+  "file": "G13_free_sample.pdf",
+  "scenario": "Zero-value free sample line alongside the ordered goods",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "CC-4404",
+    "total": "23600.00",
+    "po": "PO-2026-1603",
+    "reasons": []
+   }
+  ],
+  "cat": "G",
+  "edge": "G"
+ },
+ {
+  "file": "H03_two_tax_rates.pdf",
+  "scenario": "Two GST rates on one invoice (18% and 12%)",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "CC-4405",
+    "total": "41000.00",
+    "po": "PO-2026-1605",
+    "reasons": []
+   }
+  ],
+  "cat": "H",
+  "edge": "H"
+ },
+ {
+  "file": "H04_wrong_tax_amount.pdf",
+  "scenario": "Says GST 18% but charges 17% (arithmetic still adds up)",
+  "expect": [
+   {
+    "decision": "NEEDS_REVIEW",
+    "invoice_number": "CC-4406",
+    "total": "23400.00",
+    "po": "PO-2026-1606",
+    "reasons": [
+     "TAX_RATE_MISMATCH"
+    ]
+   }
+  ],
+  "cat": "H",
+  "edge": "H"
+ },
+ {
+  "file": "H05_tax_twice.pdf",
+  "scenario": "GST line charged twice",
+  "expect": [
+   {
+    "decision": "NEEDS_REVIEW",
+    "invoice_number": "CC-4407",
+    "total": "108800.00",
+    "po": "PO-2026-1607",
+    "reasons": [
+     "TAX_RATE_MISMATCH"
+    ]
+   }
+  ],
+  "cat": "H",
+  "edge": "H"
+ },
+ {
+  "file": "H06_invoice_discount.pdf",
+  "scenario": "Invoice-level discount of 5,000 before tax",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "ORL-5503",
+    "total": "112100.00",
+    "po": "PO-2026-1302",
+    "reasons": []
+   }
+  ],
+  "cat": "H",
+  "edge": "H"
+ },
+ {
+  "file": "H08_freight_added.pdf",
+  "scenario": "Freight of 1,500 added in the totals; PO has no freight",
+  "expect": [
+   {
+    "decision": "NEEDS_REVIEW",
+    "invoice_number": "ORL-5504",
+    "total": "25370.00",
+    "po": "PO-2026-1303",
+    "reasons": [
+     "UNAUTHORISED_CHARGE"
+    ]
+   }
+  ],
+  "cat": "H",
+  "edge": "H"
+ },
+ {
+  "file": "H11_tds_withheld.pdf",
+  "scenario": "TDS 2% shown after the total, with a lower net payable",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "ORL-5505",
+    "total": "59000.00",
+    "po": "PO-2026-1301",
+    "reasons": []
+   }
+  ],
+  "cat": "H",
+  "edge": "H"
+ },
+ {
+  "file": "H14_early_payment_note.pdf",
+  "scenario": "Early-payment discount offered in a note (does not change the invoice total)",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "ORL-5506",
+    "total": "35400.00",
+    "po": "PO-2026-1304",
+    "reasons": []
+   }
+  ],
+  "cat": "H",
+  "edge": "H"
+ },
+ {
+  "file": "I01_first_partial.pdf",
+  "scenario": "First partial invoice: 50% of the PO",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "DPS-2026-0401",
+    "total": "59000.00",
+    "po": "PO-2026-1701",
+    "reasons": []
+   }
+  ],
+  "cat": "I",
+  "edge": "I"
+ },
+ {
+  "file": "I04_line_qty_cumulative.pdf",
+  "scenario": "6 more boxes of cards; 6 already approved; PO line allows 10 (amount still within PO)",
+  "expect": [
+   {
+    "decision": "BLOCKED",
+    "invoice_number": "DPS-2026-0402",
+    "total": "14160.00",
+    "po": "PO-2026-1702",
+    "reasons": [
+     "LINE_QTY_CUMULATIVE_EXCEEDED"
+    ]
+   }
+  ],
+  "cat": "I",
+  "edge": "I"
+ },
+ {
+  "file": "J02_exact_tolerance.pdf",
+  "scenario": "Exactly 1,000 over a 1,00,000 PO (tolerance boundary, inclusive)",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "DPS-2026-0403",
+    "total": "119180.00",
+    "po": "PO-2026-1703",
+    "reasons": []
+   }
+  ],
+  "cat": "J",
+  "edge": "J"
+ },
+ {
+  "file": "J04_high_value_small_pct.pdf",
+  "scenario": "0.5% over a 10,00,000 PO = 5,000 (above the 1,000 absolute cap)",
+  "expect": [
+   {
+    "decision": [
+     "NEEDS_REVIEW",
+     "BLOCKED"
+    ],
+    "invoice_number": "DPS-2026-0404",
+    "total": "1185900.00",
+    "po": "PO-2026-1704",
+    "reasons": []
+   }
+  ],
+  "cat": "J",
+  "edge": "J"
+ },
+ {
+  "file": "J05_split_tolerance_exploit.pdf",
+  "scenario": "4th invoice of 25,500 on a 1,00,000 PO (each 2% over its quarter)",
+  "expect": [
+   {
+    "decision": "BLOCKED",
+    "invoice_number": "DPS-2026-0405",
+    "total": "30090.00",
+    "po": "PO-2026-1705",
+    "reasons": [
+     "PO_CUMULATIVE_LIMIT_EXCEEDED"
+    ]
+   }
+  ],
+  "cat": "J",
+  "edge": "J"
+ },
+ {
+  "file": "A07_three_invoices.pdf",
+  "scenario": "Three one-page invoices in one PDF, no page markers",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "DPS-2026-0406",
+    "total": "11800.00",
+    "po": "PO-2026-1706"
+   },
+   {
+    "decision": "APPROVED",
+    "invoice_number": "DPS-2026-0407",
+    "total": "7080.00",
+    "po": "PO-2026-1707"
+   },
+   {
+    "decision": "APPROVED",
+    "invoice_number": "DPS-2026-0408",
+    "total": "16520.00",
+    "po": "PO-2026-1708"
+   }
+  ],
+  "cat": "A",
+  "edge": "A"
+ }
+]

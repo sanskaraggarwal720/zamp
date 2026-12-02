@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pymupdf
+rapidocr
+onnxruntime
+rapidfuzz
+numpy
+scipy
+pillow
+pydantic
+openai
+httpx

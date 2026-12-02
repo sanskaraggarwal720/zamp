@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+data/
+.env
+DEMO_VIDEO_SCRIPT.md

@@ -1,0 +1,6 @@
+[
+ {"file": "ieb_currency-dual-usd-zar-1.pdf", "scenario": "Real-world layout: totals in USD and ZAR. The reader refuses to pick a currency", "edge": "REAL", "expect": [{"decision": "BLOCKED"}]},
+ {"file": "ieb_currency-nad-bare-dollar.pdf", "scenario": "Real-world layout: Namibian invoice printing a bare $ (read as NAD, not USD)", "edge": "REAL", "expect": [{"decision": "BLOCKED"}]},
+ {"file": "ieb_credit-r-minus-1.pdf", "scenario": "Real-world layout: credit note (its own number, routed to the credit-note workflow)", "edge": "REAL", "expect": [{"decision": "BLOCKED"}]},
+ {"file": "ieb_photo-perspective-moderate.pdf", "scenario": "Real-world layout: phone photo, skewed (OCR)", "edge": "REAL", "expect": [{"decision": "BLOCKED"}]}
+]

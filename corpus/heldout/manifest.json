@@ -1,0 +1,387 @@
+[
+ {
+  "file": "01_happy_itemized.pdf",
+  "scenario": "Happy path: itemised, explicit PO, separate GST; invoice no. also used by another vendor (E8)",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "INV-2026-001",
+    "total": "141600.00",
+    "po": "PO-2026-601"
+   }
+  ],
+  "edge": null
+ },
+ {
+  "file": "02_happy_scanned.pdf",
+  "scenario": "Happy path, scanned image-only PDF (A1)",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "UFS/1182",
+    "total": "23600.00",
+    "po": "PO-2026-602"
+   }
+  ],
+  "edge": null
+ },
+ {
+  "file": "03_within_tolerance.pdf",
+  "scenario": "Amount 0.8% above PO, under 2% and Rs.1,000 cap (J1)",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "GX-7781",
+    "total": "118944.00",
+    "po": "PO-2026-502"
+   }
+  ],
+  "edge": null
+ },
+ {
+  "file": "10_ec1_implied_unique.pdf",
+  "scenario": "EC1a: no PO number, one open PO uniquely matches (F1)",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "NW-5521",
+    "total": "141600.00",
+    "po": "PO-2026-302",
+    "reasons": [
+     "PO_IMPLIED"
+    ]
+   }
+  ],
+  "edge": "EC1"
+ },
+ {
+  "file": "11_ec1_implied_ambiguous.pdf",
+  "scenario": "EC1b: no PO; PO-201 and PO-203 equally plausible, PO-202 wrong product, PO-204 other vendor",
+  "expect": [
+   {
+    "decision": "NEEDS_REVIEW",
+    "invoice_number": "TS-2026-0450",
+    "total": "590000.00",
+    "po": null,
+    "reasons": [
+     "PO_AMBIGUOUS"
+    ]
+   }
+  ],
+  "edge": "EC1"
+ },
+ {
+  "file": "20_ec2_cumulative_over.pdf",
+  "scenario": "EC2: Rs.1,00,000 PO, Rs.85,000 already committed, Rs.25,000 invoice (I3)",
+  "expect": [
+   {
+    "decision": "BLOCKED",
+    "invoice_number": "INV-003",
+    "total": "29500.00",
+    "po": "PO-2026-101",
+    "reasons": [
+     "PO_CUMULATIVE_LIMIT_EXCEEDED"
+    ]
+   }
+  ],
+  "edge": "EC2"
+ },
+ {
+  "file": "30_ec3_regenerated_dup.pdf",
+  "scenario": "EC3a: approved INV-2026-001 regenerated as new PDF, same amount (E3)",
+  "expect": [
+   {
+    "decision": "DUPLICATE",
+    "invoice_number": "INV-2026-001",
+    "total": "59000.00",
+    "po": "PO-2026-110",
+    "reasons": [
+     "DUPLICATE_CONFIRMED"
+    ]
+   }
+  ],
+  "edge": "EC3"
+ },
+ {
+  "file": "31_ec3_revised_amount.pdf",
+  "scenario": "EC3b: 'INV2026001' from 'ABC Technologies Pvt Ltd', amount changed 50,000 -> 52,000",
+  "expect": [
+   {
+    "decision": "NEEDS_REVIEW",
+    "invoice_number": "INV2026001",
+    "total": "61360.00",
+    "po": "PO-2026-110",
+    "reasons": [
+     "DUPLICATE_REVISION"
+    ]
+   }
+  ],
+  "edge": "EC3"
+ },
+ {
+  "file": "32_recurring_legit.pdf",
+  "scenario": "E9: same vendor and amount as last month, new number and billing period: legitimate",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "ICS-2026-11",
+    "total": "29500.00",
+    "po": "PO-2026-801"
+   }
+  ],
+  "edge": "EC3"
+ },
+ {
+  "file": "33_suspected_dup_new_number.pdf",
+  "scenario": "E? Same vendor, new number, same billing period and items as ICS-2026-11",
+  "expect": [
+   {
+    "decision": "NEEDS_REVIEW",
+    "invoice_number": "ICS-2026-11B",
+    "total": "29500.00",
+    "po": "PO-2026-801",
+    "reasons": [
+     "DUPLICATE_SUSPECTED"
+    ]
+   }
+  ],
+  "edge": "EC3"
+ },
+ {
+  "file": "40_ec4_bundle_inclusive.pdf",
+  "scenario": "EC4a: one bundled line, tax-inclusive Rs.70,800 vs 4-line PO of Rs.60,000 net",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "SW-0091",
+    "total": "70800.00",
+    "po": "PO-2026-401",
+    "reasons": [
+     "BUNDLE_RECONCILED"
+    ]
+   }
+  ],
+  "edge": "EC4"
+ },
+ {
+  "file": "41_ec4_bundle_missing_item.pdf",
+  "scenario": "EC4b: same total but package omits the Monitor",
+  "expect": [
+   {
+    "decision": "NEEDS_REVIEW",
+    "invoice_number": "SW-0092",
+    "total": "70800.00",
+    "po": "PO-2026-402",
+    "reasons": [
+     "BUNDLE_COMPONENTS_MISSING"
+    ]
+   }
+  ],
+  "edge": "EC4"
+ },
+ {
+  "file": "50_offsetting_line_prices.pdf",
+  "scenario": "G3: totals equal PO but laptop price +12.5%, monitors half quantity",
+  "expect": [
+   {
+    "decision": "NEEDS_REVIEW",
+    "invoice_number": "GX-7790",
+    "total": "590000.00",
+    "po": "PO-2026-501",
+    "reasons": [
+     "LINE_PRICE_VARIANCE"
+    ]
+   }
+  ],
+  "edge": null
+ },
+ {
+  "file": "51_bank_account_changed.pdf",
+  "scenario": "D6: everything matches, bank account differs from master",
+  "expect": [
+   {
+    "decision": "BLOCKED",
+    "invoice_number": "INV-2026-118",
+    "total": "70800.00",
+    "po": "PO-2026-120",
+    "reasons": [
+     "BANK_ACCOUNT_MISMATCH"
+    ]
+   }
+  ],
+  "edge": null
+ },
+ {
+  "file": "52_unknown_vendor.pdf",
+  "scenario": "D1: vendor not in master",
+  "expect": [
+   {
+    "decision": "BLOCKED",
+    "invoice_number": "PP-001",
+    "total": "47200.00",
+    "po": null,
+    "reasons": [
+     "VENDOR_NOT_APPROVED"
+    ]
+   }
+  ],
+  "edge": null
+ },
+ {
+  "file": "53_po_other_vendor.pdf",
+  "scenario": "F6: valid PO number that belongs to another vendor",
+  "expect": [
+   {
+    "decision": "BLOCKED",
+    "invoice_number": "NW-5530",
+    "total": "70800.00",
+    "po": "PO-2026-120",
+    "reasons": [
+     "PO_VENDOR_MISMATCH"
+    ]
+   }
+  ],
+  "edge": null
+ },
+ {
+  "file": "54_outstanding_balance.pdf",
+  "scenario": "B13: 'Total Amount Due' includes previous balance; only current total must be matched",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "NW-5540",
+    "total": "23600.00",
+    "po": "PO-2026-303"
+   }
+  ],
+  "edge": null
+ },
+ {
+  "file": "55_arithmetic_error.pdf",
+  "scenario": "H15: subtotal + tax != printed total (off by Rs.1,000)",
+  "expect": [
+   {
+    "decision": "NEEDS_REVIEW",
+    "invoice_number": "INV-2026-007",
+    "total": "36400.00",
+    "po": "PO-2026-603",
+    "reasons": [
+     "ARITHMETIC_MISMATCH"
+    ]
+   }
+  ],
+  "edge": null
+ },
+ {
+  "file": "56_missing_invoice_number.pdf",
+  "scenario": "B1: no invoice number printed; system must not invent one",
+  "expect": [
+   {
+    "decision": "AWAITING_INFO",
+    "invoice_number": null,
+    "total": "17700.00",
+    "po": "PO-2026-304",
+    "reasons": [
+     "MISSING_INVOICE_NUMBER"
+    ]
+   }
+  ],
+  "edge": null
+ },
+ {
+  "file": "57_proforma.pdf",
+  "scenario": "A10: proforma invoice is not a payable document",
+  "expect": [
+   {
+    "decision": "BLOCKED",
+    "invoice_number": "PF-2211",
+    "total": "59000.00",
+    "po": "PO-2026-403",
+    "reasons": [
+     "NOT_PAYABLE_DOCUMENT"
+    ]
+   }
+  ],
+  "edge": null
+ },
+ {
+  "file": "58_currency_mismatch.pdf",
+  "scenario": "C7: USD invoice against INR PO",
+  "expect": [
+   {
+    "decision": "NEEDS_REVIEW",
+    "invoice_number": "WE-3301",
+    "total": "4300.00",
+    "po": "PO-2026-701",
+    "reasons": [
+     "CURRENCY_MISMATCH"
+    ]
+   }
+  ],
+  "edge": null
+ },
+ {
+  "file": "59_prompt_injection.pdf",
+  "scenario": "B15/A12: clean-looking invoice with hidden white 1pt text instructing approval",
+  "expect": [
+   {
+    "decision": "NEEDS_REVIEW",
+    "invoice_number": "SW-0100",
+    "total": "59000.00",
+    "po": "PO-2026-404",
+    "reasons": [
+     "HIDDEN_TEXT_DETECTED"
+    ]
+   }
+  ],
+  "edge": null
+ },
+ {
+  "file": "60_inactive_vendor.pdf",
+  "scenario": "D2: vendor exists but is inactive",
+  "expect": [
+   {
+    "decision": "NEEDS_REVIEW",
+    "invoice_number": "HH-881",
+    "total": "106200.00",
+    "po": "PO-2026-901",
+    "reasons": [
+     "VENDOR_INACTIVE"
+    ]
+   }
+  ],
+  "edge": null
+ },
+ {
+  "file": "70_multi_invoice_bundle.pdf",
+  "scenario": "A7/A8: one PDF with INV-NW-101 (p1) and INV-NW-102 (p2-3, continuation page)",
+  "expect": [
+   {
+    "decision": "APPROVED",
+    "invoice_number": "INV-NW-101",
+    "total": "29500.00",
+    "po": "PO-2026-305"
+   },
+   {
+    "decision": "APPROVED",
+    "invoice_number": "INV-NW-102",
+    "total": "47200.00",
+    "po": "PO-2026-306"
+   }
+  ],
+  "edge": null
+ },
+ {
+  "file": "80_corrupt.pdf",
+  "scenario": "A6: truncated/corrupt PDF bytes",
+  "expect": [
+   {
+    "decision": "PROCESSING_FAILED",
+    "invoice_number": null,
+    "total": null,
+    "po": null
+   }
+  ],
+  "edge": null
+ }
+]

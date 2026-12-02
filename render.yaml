@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: invoice-desk
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/stats
+    envVars:
+      - key: AP_DB
+        value: /app/data/ap.db
+      - key: AP_UI          # AP Checkpoint "payment voucher" page (the Hugging Face Space shows Invoice Desk)
+        value: static_voucher
+      - key: AP_PIPELINE
+        value: consensus
+      - key: AP_PIPELINES
+        value: consensus
+      - key: HYBRID_PROVIDER
+        value: gemini,groq
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: LLM_ROUNDS
+        value: "1"
+      - key: LLM_TIMEOUT
+        value: "60"
+      - key: GEMINI_API_KEY   # secret: entered in the Render dashboard, never stored in the repo
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
