@@ -32,8 +32,12 @@ page differs (`AP_UI=static_voucher`): its own payment-voucher design, wording a
 - Then open **Control room**: the payment run, the on-hold queue and the voucher book.
 
 ## Good to know (free plan)
-- The service sleeps after 15 minutes without visitors. The first visit after that takes about a minute. Open it
-  yourself before a demo.
+- **Keep-alive:** Render's free plan normally sleeps after 15 minutes without visitors. The app now includes a built-in
+  keep-alive task that pings its own `/health` endpoint every 10 minutes (`KEEP_ALIVE_INTERVAL=600`, using Render's
+  `RENDER_EXTERNAL_URL` automatically). For extra reliability (e.g., to wake the service up after a platform restart),
+  also add a GitHub repository variable named `RENDER_URL` (e.g. `https://invoice-desk-xxxx.onrender.com`) under
+  **Settings → Secrets and variables → Actions → Variables** so [keep-alive.yml](.github/workflows/keep-alive.yml)
+  pings `/health` every 10 minutes from GitHub Actions.
 - The database is on the container disk and is reset on every redeploy or restart. **Reset demo data** in Control
   room reseeds it at any time.
 - 512 MB RAM and a small CPU: text PDFs take a few seconds; scanned or photo PDFs (OCR) take longer.

@@ -3,7 +3,7 @@ services:
     name: invoice-desk
     runtime: docker
     plan: free
-    healthCheckPath: /api/stats
+    healthCheckPath: /health
     envVars:
       - key: AP_DB
         value: /app/data/ap.db
@@ -23,6 +23,8 @@ services:
         value: "1"
       - key: LLM_TIMEOUT
         value: "60"
+      - key: KEEP_ALIVE_INTERVAL
+        value: "600"
       - key: GEMINI_API_KEY   # secret: entered in the Render dashboard, never stored in the repo
         sync: false
       - key: GROQ_API_KEY

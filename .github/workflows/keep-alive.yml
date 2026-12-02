@@ -1,0 +1,18 @@
+name: Keep Render Alive
+
+on:
+  schedule:
+    # Ping every 10 minutes so Render's free tier does not spin down after 15 minutes of inactivity.
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    if: ${{ vars.RENDER_URL != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render health endpoint
+        run: |
+          url="${{ vars.RENDER_URL }}"
+          url="${url%/}"
+          curl --fail --silent --show-error --max-time 60 "${url}/health"

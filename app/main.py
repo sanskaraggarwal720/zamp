@@ -1,6 +1,7 @@
 """T0.5 web app: live run view (SSE) + dashboard over the AP pipeline. Run: uvicorn app.main:app"""
 import asyncio
 import json
+import logging
 import os
 import sys
 import threading
@@ -12,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 import fitz  # noqa: E402
+import httpx  # noqa: E402
 from fastapi import FastAPI, File, HTTPException, UploadFile  # noqa: E402
 from fastapi.responses import FileResponse, Response, StreamingResponse  # noqa: E402
 from fastapi.staticfiles import StaticFiles  # noqa: E402
@@ -27,6 +29,7 @@ EXTERNAL = ROOT / "corpus" / "external"  # a few documents from the external ben
 MAX_BYTES = 15 * 1024 * 1024
 RUNS: dict[str, dict] = {}  # run_id -> {events: list, finished: bool, name, path}; list append is thread-safe
 
+log = logging.getLogger(__name__)
 app = FastAPI(title="Invoice processing")
 # the four pipelines, selectable per run. Same 8 stages; only the reading step differs.
 PIPELINES = {
@@ -46,8 +49,22 @@ def con():
     return db.connect(DB_PATH)
 
 
+async def _keep_alive_loop(url: str, interval: int):
+    target = f"{url.rstrip('/')}/health"
+    async with httpx.AsyncClient(timeout=10.0) as client:
+        while True:
+            await asyncio.sleep(interval)
+            try:
+                resp = await client.get(target)
+                log.debug("Keep-alive ping %s -> %s", target, resp.status_code)
+            except asyncio.CancelledError:
+                raise
+            except Exception as ex:
+                log.warning("Keep-alive ping failed for %s: %s", target, ex)
+
+
 @app.on_event("startup")
-def startup():
+async def startup():
     Path(DB_PATH).parent.mkdir(parents=True, exist_ok=True)
     UPLOADS.mkdir(parents=True, exist_ok=True)
     c = con()
@@ -57,6 +74,30 @@ def startup():
     if not PDFS.exists() or not (ROOT / "corpus" / "manifest.json").exists():
         from corpus import generate
         generate.main()
+
+    keep_alive_enabled = os.getenv("KEEP_ALIVE", "1").lower() not in ("0", "false", "no")
+    keep_alive_url = (os.getenv("KEEP_ALIVE_URL") or os.getenv("RENDER_EXTERNAL_URL") or "").strip()
+    if keep_alive_enabled and keep_alive_url:
+        interval = max(60, int(os.getenv("KEEP_ALIVE_INTERVAL", "600")))
+        app.state.keep_alive_task = asyncio.create_task(_keep_alive_loop(keep_alive_url, interval))
+    else:
+        app.state.keep_alive_task = None
+
+
+@app.on_event("shutdown")
+async def shutdown():
+    task = getattr(app.state, "keep_alive_task", None)
+    if task is not None:
+        task.cancel()
+        try:
+            await task
+        except asyncio.CancelledError:
+            pass
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
 
 
 # ---------- runs ----------
